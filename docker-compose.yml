@@ -1,0 +1,8 @@
+# Base de données pour développer. L'API se lance avec `npm run api`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: educonnect, POSTGRES_PASSWORD: educonnect, POSTGRES_DB: educonnect }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [data:/var/lib/postgresql/data]
+volumes: { data: {} }

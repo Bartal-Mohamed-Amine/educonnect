@@ -1,277 +1,123 @@
- EduConnect - Application Mobile pour Étudiants
+<img src="docs/logo.svg" width="72" alt="">
 
- 🎯 Vision
+# EduConnect
 
-EduConnect est une application mobile innovante qui connecte les étudiants français aux ressources éducatives gratuites, opportunités financières et deals exclusifs. Face à la précarité étudiante qui touche 25% des étudiants, EduConnect devient le hub central qui permet d'accéder facilement aux aides existantes.
+**Study without going broke.** Scholarships, free courses and software, student discounts and a student community, for every country. A website and a mobile app from the same code, in English, French, Arabic, Spanish and Portuguese.
 
- 📊 Le Problème
+![The website home page](docs/site.png)
 
-- 25% des étudiants rencontrent des difficultés financières importantes
-- 66% sautent des repas chaque semaine par manque de moyens  
-- 78% vivent avec moins de 100€ par mois après les charges
-- 63% des étudiants en difficulté ne touchent aucune aide financière
-- Coût de vie étudiante : >1000€ par mois
-- Seulement 22% ont accès aux bourses
+![The phone app: home, free software, deals](docs/ecrans.png)
 
- 💡 La Solution
+## What it does
 
-EduConnect centralise toutes les opportunités en une seule plateforme intuitive :
+- **My matches**: a few questions, then the funding sorted into yes, to check and no, each with the reason. No account. Answers stay on the phone.
+- **Applications**: documents to gather, notes, deadline, status. Reminders 14 days before, 3 days before and on the day.
+- **Study abroad**: 18 country guides compared side by side: money to prove for the visa, fees, work rights, staying after graduation, and the scholarships to get there.
+- **Catalogue**: funding, courses, certifications and free software for the student's country and worldwide. Every page has an official link and the date it was last reviewed.
+- **Deals**, and French university restaurants nearby.
+- **Forum and private messages**: student status verified by university email, reporting, blocking, moderation.
+- **Offline**: the catalogue and applications already opened stay readable.
+- **Personal data**: export and account deletion from inside the app.
 
- 🎓 Ressources Éducatives
-- Cours gratuits (MOOCs, certifications)
-- Logiciels étudiants (Adobe, Microsoft, etc.)
-- Bourses non réclamées (Eiffel, Erasmus+, etc.)
-- Certifications professionnelles
+## What is covered
 
- 💰 Deals Étudiants
-- Réductions technologie (Apple, Samsung, etc.)
-- Forfaits mobiles (Free, Orange, etc.)
-- Restauration (CROUS, partenariats)
-- Logement étudiant
+| Where | What the student gets |
+| --- | --- |
+| France, Morocco | Detailed 2026-27 rules, with amounts when they can be calculated |
+| Germany, Switzerland, Spain, Italy, Netherlands, Belgium, UK, Ireland, Sweden, USA, Canada, Australia, New Zealand, Japan, South Korea, Türkiye | Who can get each state aid (nationality, residence, age, level). Amounts calculated for Italy and the Netherlands |
+| About 20 other countries | A link to the national student aid organisation. No calculated amount |
+| Every other country | General help from the university |
+| Everyone | 16 international scholarships, filtered by nationality, age, level and experience |
 
- 🤝 Communauté
-- Forum thématique par domaine d'études
-- Partage d'expériences
-- Conseils entre étudiants
-- Messagerie privée
+The app says which of these applies, and never shows an amount it cannot justify.
 
- 🛠️ Architecture Technique
+## Run it
 
- Frontend - React Native
-```
-📱 educonnect-app/
-├── App.tsx                  Point d'entrée principal
-├── src/
-│   ├── store/               Redux Toolkit
-│   │   ├── slices/          État global
-│   │   └── index.ts
-│   ├── screens/             Écrans principaux
-│   │   ├── HomeScreen.tsx
-│   │   ├── ResourcesScreen.tsx
-│   │   ├── DealsScreen.tsx
-│   │   ├── CommunityScreen.tsx
-│   │   └── ProfileScreen.tsx
-│   ├── components/          Composants réutilisables
-│   └── utils/               Utilitaires
-└── package.json
-```
+You need Node 22 and Docker (or PostgreSQL 14+).
 
-Stack Frontend:
-- React Native 0.72+
-- Redux Toolkit + RTK Query
-- NativeBase pour l'UI
-- React Navigation 6
-- Expo pour le développement
-
- Backend - Node.js
-```
-🖥️ educonnect-backend/
-├── src/
-│   ├── routes/              API endpoints
-│   │   ├── auth.js
-│   │   ├── resources.js
-│   │   ├── deals.js
-│   │   └── community.js
-│   ├── middleware/          Middleware
-│   │   ├── auth.js
-│   │   └── errorHandler.js
-│   ├── prisma/              Base de données
-│   │   └── schema.prisma
-│   └── seed.js              Données de test
-└── package.json
-```
-
-Stack Backend:
-- Node.js 18+
-- Express.js
-- PostgreSQL + Prisma ORM
-- JWT Authentication
-- Redis pour le cache
-
- 🎨 Design & UX
-
- Identité Visuelle
-- Palette de couleurs: Beige chaud (F8F6F0), Brun (2D3748), Orange doux (D4A574)
-- Typographie: Sorts Mill Goudy (titres), Oranienbaum (corps)
-- Inspiration: Design éditorial français (Monocle, Les Others)
-
- Fonctionnalités Clés
-- Navigation intuitive avec bottom tabs
-- Filtres intelligents par type, catégorie, localisation
-- Système de favoris pour sauvegarder les opportunités
-- Notifications push pour les nouvelles offres
-- Mode offline avec cache local
-
- 📱 Fonctionnalités Détaillées
-
- 1. Découverte de Ressources
-```typescript
-interface Resource {
-  id: string;
-  title: string;
-  description: string;
-  type: 'course' | 'certificate' | 'software' | 'grant';
-  category: string;
-  provider: string;
-  url: string;
-  isFree: boolean;
-  deadline?: string;
-  rating?: number;
-  saved: boolean;
-}
-```
-
-Fonctionnalités:
-- Recherche intelligente avec filtres
-- Tri par pertinence, date, popularité
-- Sauvegarde des favoris
-- Candidature directe aux bourses
-
- 2. Deals Géolocalisés
-```typescript
-interface Deal {
-  id: string;
-  title: string;
-  description: string;
-  company: string;
-  category: string;
-  discount: string;
-  location?: {
-    latitude: number;
-    longitude: number;
-    address: string;
-  };
-  validUntil: string;
-  verified: boolean;
-  saved: boolean;
-}
-```
-
-Fonctionnalités:
-- Localisation des offres proches
-- Validation étudiante requise
-- Notifications de proximité
-- Partage d'offres
-
- 3. Communauté Interactive
-```typescript
-interface Post {
-  id: string;
-  author: {
-    id: string;
-    name: string;
-    university?: string;
-  };
-  content: string;
-  category: string;
-  tags: string[];
-  likes: number;
-  comments: Comment[];
-  isLiked: boolean;
-}
-```
-
-Fonctionnalités:
-- Posts thématiques
-- Système de likes et commentaires
-- Messagerie privée
-- Modération communautaire
-
- 🚀 Installation & Développement
-
- Prérequis
-- Node.js 16+
-- PostgreSQL 14+
-- Redis (optionnel)
-- Expo CLI
-
- Installation Frontend
 ```bash
-cd educonnect-app
 npm install
-npm start
-```
+docker compose up -d
 
- Installation Backend
-```bash
-cd educonnect-backend
-npm install
-cp .env.example .env
- Configurez vos variables d'environnement
+cp apps/api/.env.example apps/api/.env
+# Set JWT_SECRET in apps/api/.env to the output of:
+node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
+
 npm run db:migrate
-npm run db:seed
-npm run dev
+npm run db:demo      # catalogue + demo accounts
+npm run api          # http://localhost:3001
+npm run mobile       # in a second terminal
 ```
 
- 📊 Données de Démonstration
+The website is the same app in a browser: press `w`. From 900 px wide it switches to the desktop layout in `apps/mobile/src/ui/site`.
 
- Comptes de Test
-- Admin: admin@educonnect.com / admin123
-- Étudiant 1: marie.dupont@etudiant.fr / student123
-- Étudiant 2: pierre.martin@etudiant.fr / student123
+Scan the QR code with Expo Go (phone and computer on the same Wi-Fi), or press `w` for the browser.
 
- Données Préchargées
-- 6 ressources (cours, bourses, logiciels)
-- 4 deals (tech, telecom, food, software)
-- 3 posts communautaires
-- Catégories complètes pour la navigation
+Demo accounts: `lina@demo.test` (France), `yanis@demo.test` (Morocco), `amara@demo.test` (Nigeria), `admin@demo.test`. Password: `demo-educonnect`. Without `SMTP_URL`, emails are printed in the API terminal.
 
- 🔒 Sécurité & Performance
+For every university restaurant in France, run `npm run import:crous -w @educonnect/api` once (Cnous open data). Without it, four approximate Paris addresses serve as examples.
 
- Sécurité
-- Authentification JWT avec refresh tokens
-- Hashage des mots de passe (bcrypt)
-- Rate limiting sur les endpoints publics
-- Validation des données côté serveur
-- CORS configuré
+## Layout
 
- Performance
-- Cache Redis pour les requêtes fréquentes
-- Pagination sur toutes les listes
-- Images optimisées avec lazy loading
-- Offline-first avec cache local
-- Compression des réponses
+```
+packages/core    Funding rules, countries, translations, validation. Pure TypeScript.
+apps/api         Express 5, PostgreSQL, Drizzle.
+apps/mobile      Expo 58, expo-router, TanStack Query.
+```
 
- 🎯 Impact Attendu
+Matching lives in `core` so that it runs on the phone: the API has no route that accepts an income.
 
- Objectifs ODD (Objectifs de Développement Durable)
-- ODD 4: Éducation de qualité
-- ODD 10: Inégalités réduites
-- ODD 1: Pas de pauvreté
+```bash
+npm run typecheck
+createdb educonnect_test   # once, or: docker compose exec db createdb -U educonnect educonnect_test
+npm test
+```
 
- Métriques de Succès
-- 10k+ étudiants connectés dans les 6 premiers mois
-- 50k+ opportunités découvertes par mois
-- 30% de réduction des difficultés financières signalées
-- 85% de satisfaction utilisateur
+## Add a country
 
- 🔄 Évolution Future
+1. **Link only**: add its organisation to `NATIONAL_AID` in `packages/core/src/world.ts`.
+2. **Guide and state aid**: add the country to `DESTINATIONS` and `STATE_AID` in `packages/core/src/destinations.ts`.
+3. **Rules with amounts**: copy `packages/core/src/morocco.ts`, write the rules from official sources, and register the file in `PACKS` in `eligibility.ts`. Extra questions go in `apps/mobile/src/app/simulateur.tsx`.
+4. Add its pages to `apps/api/src/db/catalog-data.ts`, with `countries: ['XX']`.
 
- Phase 2 (6-12 mois)
-- Intelligence artificielle pour les recommandations
-- Partenariats avec plus de 100 universités
-- Application web pour les institutions
-- API ouverte pour les développeurs
+## Translations
 
- Phase 3 (12-24 mois)
-- Expansion européenne
-- Plateforme de mentorat
-- Intégration avec les systèmes universitaires
-- Programme de parrainage
+French is the source text and the key. English is in `packages/core/src/en.ts`, the others in `ar.ts`, `es.ts` and `pt.ts`, with catalogue pages in `apps/api/src/db/catalog-*.ts`. A test fails when a sentence is missing in any language. `LIST_MISSING=1 npm test -w @educonnect/core` lists them. Arabic is laid out right to left.
 
- 🤝 Contribution
+The translations were written by an AI: have a native speaker read Arabic, Spanish and Portuguese before launch.
 
-Les contributions sont les bienvenues ! Veuillez lire nos [guidelines de contribution](CONTRIBUTING.md) pour plus de détails.
+## Keep the facts right
 
- Processus de Contribution
-1. Fork le projet
-2. Créez une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
-3. Commitez vos changements (`git commit -m 'Add some AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrez une Pull Request
+| What | Where | When |
+| --- | --- | --- |
+| Scholarships and national organisations | `packages/core/src/world.ts` | when each call opens |
+| Country guides: visa money, fees, work limits | `packages/core/src/destinations.ts` | January and July |
+| Morocco | `packages/core/src/morocco.ts` | July |
+| French grant ceilings and amounts | `packages/core/src/bourse.ts` | spring |
+| Other French rules | `packages/core/src/france.ts` | September, and 1 April for health cover |
+| Pages, texts and dates | `apps/api/src/db/catalog-data.ts`, or the app's Catalogue screen | all year |
 
- 📄 Licence
+**Before going live:**
 
-Ce projet est sous licence MIT. Voir le fichier [LICENSE](LICENSE) pour plus de détails.
+- Run `npm run check:links -w @educonnect/api`. The links have not been checked automatically yet.
+- Compare the French grant ceilings with the table on Légifrance. They come from a third-party site quoting the order of 26 March 2026.
+- Reread the conditions of each scholarship on its official site.
 
-EduConnect - Connecter chaque étudiant aux opportunités qui le feront réussir. 🎓✨
+The Catalogue screen flags pages not reviewed for 90 days.
+
+## Deploy
+
+1. **API**: the `Dockerfile` suits Render, Railway or Fly. Variables: `DATABASE_URL`, `JWT_SECRET`, `SMTP_URL`, `MAIL_FROM`, `CORS_ORIGINS`, `TRUST_PROXY=1`. Migrations run at startup. Then run `node dist/db/seed.js`, and `node dist/jobs/import-crous.js` weekly. Use a single instance: rate limits are kept in memory.
+2. **First administrator**: `update users set role = 'admin' where email = '...';`
+3. **Website**: `EXPO_PUBLIC_API_URL=https://your-api npm run build:web`, then publish `apps/mobile/dist` on Vercel, Netlify or Cloudflare Pages (their settings are included). Add the site's address to `CORS_ORIGINS`.
+4. **App**: put the API address in `apps/mobile/eas.json`, then run `npx eas-cli init` and `npx eas-cli build --profile preview --platform android` in `apps/mobile`. You get an APK. Push notifications also need a Firebase project for Android.
+
+## Security
+
+Passwords use Argon2id. Access tokens last 15 minutes; session tokens are renewed on each use and revoked if replayed. Email codes allow five attempts. Limits per account and per network. Parameterised SQL. Private messages are not end-to-end encrypted.
+
+## Independence
+
+EduConnect is not a public service and has no link with **ÉduConnect**, the French Ministry of Education's account.
+
+University domains: [Hipo university-domains-list](https://github.com/Hipo/university-domains-list) (MIT). MIT licence.
