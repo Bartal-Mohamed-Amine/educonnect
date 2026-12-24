@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "EduConnect",
+    "slug": "educonnect",
+    "version": "2.0.0",
+    "scheme": "educonnect",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "app.educonnect.mobile",
+      "supportsTablet": true,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "app.educonnect.mobile",
+      "adaptiveIcon": { "backgroundColor": "#0E5A45", "foregroundImage": "./assets/icon-foreground.png", "monochromeImage": "./assets/icon-mono.png" },
+      "permissions": ["ACCESS_COARSE_LOCATION"],
+      "blockedPermissions": ["ACCESS_FINE_LOCATION", "RECORD_AUDIO"]
+    },
+    "web": { "output": "single", "bundler": "metro", "favicon": "./assets/favicon.png" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-image",
+      "expo-web-browser",
+      ["expo-splash-screen", { "backgroundColor": "#0E5A45", "image": "./assets/splash.png", "imageWidth": 120 }],
+      ["expo-location", { "locationWhenInUsePermission": "EduConnect utilise votre position pour trouver les restaurants universitaires proches. Elle n’est jamais enregistrée." }],
+      ["expo-notifications", { "color": "#0E5A45", "icon": "./assets/icon-mono.png" }]
+    ],
+    "experiments": { "reactCompiler": true }
+  }
+}
