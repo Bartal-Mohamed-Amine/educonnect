@@ -1,12 +1,22 @@
 {
-  "dependencies": {
-    "@reduxjs/toolkit": "^2.10.1",
-    "react": "^19.2.0"
+  "name": "educonnect",
+  "private": true,
+  "version": "2.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
-    "start": "node app.js"
-  },
-  "devDependencies": {
-    "@types/react-redux": "^7.1.34"
+    "api": "npm run dev -w @educonnect/api",
+    "mobile": "npm run start -w @educonnect/mobile",
+    "db:migrate": "npm run db:migrate -w @educonnect/api",
+    "db:seed": "npm run db:seed -w @educonnect/api",
+    "db:demo": "npm run db:demo -w @educonnect/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build:web": "npm run build:web -w @educonnect/mobile"
   }
 }
